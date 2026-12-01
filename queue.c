@@ -97,6 +97,8 @@ int QueueFillFromString(struct tQueue *q, char *str)
                 sign = -1;
             p++;
         }
+        if (*p == '\0')
+            break;
         if (*p < '0' || *p > '9')
         {
             p++;
