@@ -43,7 +43,7 @@ int QueueDelete(struct tQueue *q, int *value)
     return 0;
 }
 
-void QueuePrint(const struct tQueue *q)
+void QueuePrint(struct tQueue *q)
 {
     struct tNode *p;
 
@@ -67,7 +67,7 @@ int QueueEdit(struct tQueue *q, int number, int value)
     return 0;
 }
 
-int QueueSize(const struct tQueue *q)
+int QueueSize(struct tQueue *q)
 {
     struct tNode *p;
     int count;
