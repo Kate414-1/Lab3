@@ -1,5 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <limits.h>
+#include <errno.h>
+#include <ctype.h>
 #include "queue.h"
 
 void QueueInit(struct tQueue *q)
@@ -74,47 +77,57 @@ int QueueSize(const struct tQueue *q)
     return count;
 }
 
+
 int QueueFillFromString(struct tQueue *q, char *str)
 {
     char *p;
     char *end;
-    char saved;
-    int sign;
+    long number;
     int count;
+
     count = 0;
     p = str;
+
     while (*p != '\0')
     {
-        if (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
+        if (isspace((unsigned char)*p))
         {
             p++;
             continue;
         }
-        sign = 1;
-        if (*p == '-' || *p == '+')
+
+        errno = 0;
+        number = strtol(p, &end, 10);
+
+        if (p == end ||
+            (*end != '\0' && !isspace((unsigned char)*end)))
         {
-            if (*p == '-')
-                sign = -1;
-            p++;
-        }
-        if (*p == '\0')
-            break;
-        if (*p < '0' || *p > '9')
-        {
-            p++;
+            printf("Ошибка! Введено некорректное число. ");
+            printf("Значение пропущено.\n");
+
+            while (*p != '\0' && !isspace((unsigned char)*p))
+                p++;
+
             continue;
         }
-        end = p;
-        while (*end >= '0' && *end <= '9')
-            end++;
-        saved = *end;
-        *end = '\0';
-        if (QueueInsert(q, sign * atoi(p)) != 0)
+
+        if (errno == ERANGE || number < INT_MIN || number > INT_MAX)
+        {
+            printf("Ошибка! Слишком большое или слишком маленькое число!\n");
+            printf("Допустимый диапазон: от %d до %d.\n", INT_MIN, INT_MAX);
+            printf("Число пропущено.\n");
+
+            p = end;
+            continue;
+        }
+
+        if (QueueInsert(q, (int)number) != 0)
             return -1;
-        *end = saved;
+
         p = end;
         count++;
     }
+
     return count;
 }
 
