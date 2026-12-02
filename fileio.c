@@ -4,7 +4,7 @@
 #include <time.h>
 #include "fileio.h"
 
-int IsEmptyLine(const char *s)
+int IsEmptyLine(char *s)
 {
     int i;
 
@@ -14,7 +14,7 @@ int IsEmptyLine(const char *s)
     return 1;
 }
 
-int FileWriteQueue(const char *filename, const struct tQueue *q, const char *mode)
+int FileWriteQueue(char *filename, struct tQueue *q, char *mode)
 {
     FILE *fp;
     struct tNode *p;
@@ -69,7 +69,7 @@ char *ReadRow(FILE *fp)
     return buf;
 }
 
-int FileLoadRows(const char *filename, char **first, char **second)
+int FileLoadRows(char *filename, char **first, char **second)
 {
     FILE *fp;
     char *row;
@@ -101,7 +101,7 @@ int FileLoadRows(const char *filename, char **first, char **second)
     return rows;
 }
 
-int FileLoadNumbers(const char *filename, struct tQueue *q)
+int FileLoadNumbers(char *filename, struct tQueue *q)
 {
     FILE *fp;
     int value;
@@ -127,7 +127,7 @@ int FileLoadNumbers(const char *filename, struct tQueue *q)
     return count;
 }
 
-int FileGenerateRandom(const char *filename, int count)
+int FileGenerateRandom(char *filename, int count)
 {
     FILE *fp;
     long int ltime;
