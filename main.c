@@ -37,7 +37,7 @@ int ReadLine(char *buf, int size)
 }
 
 
-int ParseInt(const char *str, int *result)
+int ParseInt(char *str, int *result)
 {
     char *end;
     long number;
@@ -201,7 +201,7 @@ void RunInteractive(void)
 }
 
 
-int RunFileMode(const char *filename)
+int RunFileMode(char *filename)
 {
     char *first;
     char *second;
