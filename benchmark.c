@@ -15,7 +15,6 @@ int BenchmarkRun(char *filename)
     double t_select;
     double t_quick;
     int count;
-    int i;
 
     QueueInit(&queue);
     count = FileLoadNumbers(filename, &queue);
@@ -31,20 +30,17 @@ int BenchmarkRun(char *filename)
         return 1;
     }
 
-    /* сортировка прямого выбора на списке */
     t1 = clock();
     SortSelection(&queue);
     t2 = clock();
     t_select = (double)(t2 - t1) / CLOCKS_PER_SEC;
 
-    /* копируем очередь для быстрой сортировки */
     QueueInit(&queue_copy);
     for (p = queue.head; p != NULL; p = p->next)
     {
         QueueInsert(&queue_copy, p->value);
     }
 
-    /* быстрая сортировка Хоара на списке */
     t1 = clock();
     QuickSort(&queue_copy);
     t2 = clock();
