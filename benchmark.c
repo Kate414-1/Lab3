@@ -1,0 +1,60 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include "queue.h"
+#include "sort.h"
+#include "fileio.h"
+#include "benchmark.h"
+
+int BenchmarkRun(char *filename)
+{
+    struct tQueue queue;
+    struct tQueue queue_copy;
+    struct tNode *p;
+    clock_t t1, t2;
+    double t_select;
+    double t_quick;
+    int count;
+    int i;
+
+    QueueInit(&queue);
+    count = FileLoadNumbers(filename, &queue);
+    if (count < 0)
+    {
+        QueueClear(&queue);
+        return 1;
+    }
+    if (count == 0)
+    {
+        printf("Файл %s не содержит чисел.\n", filename);
+        QueueClear(&queue);
+        return 1;
+    }
+
+    /* сортировка прямого выбора на списке */
+    t1 = clock();
+    SortSelection(&queue);
+    t2 = clock();
+    t_select = (double)(t2 - t1) / CLOCKS_PER_SEC;
+
+    /* копируем очередь для быстрой сортировки */
+    QueueInit(&queue_copy);
+    for (p = queue.head; p != NULL; p = p->next)
+    {
+        QueueInsert(&queue_copy, p->value);
+    }
+
+    /* быстрая сортировка Хоара на списке */
+    t1 = clock();
+    QuickSort(&queue_copy);
+    t2 = clock();
+    t_quick = (double)(t2 - t1) / CLOCKS_PER_SEC;
+
+    printf("Файл %s: %d чисел\n", filename, count);
+    printf("  Сортировка прямого выбора (список):  %lf c.\n", t_select);
+    printf("  Быстрая сортировка Хоара (список):   %lf c.\n", t_quick);
+
+    QueueClear(&queue_copy);
+    QueueClear(&queue);
+    return 0;
+}
